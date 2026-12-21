@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#e9eefb">
+<title>Ravi's App Studio</title>
+<style>
+:root{
+  color-scheme:light;--bg:#e9eefb;--card:rgba(255,255,255,.78);--line:rgba(111,130,175,.19);
+  --text:#20283b;--muted:#5a667d;--accent:#076dce;--ink:#fff;--radius:24px;
+  --shadow:0 9px 30px rgba(72,92,150,.10),inset 0 1px 0 rgba(255,255,255,.9);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;line-height:1.48;color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:
+    radial-gradient(ellipse at 5% 4%,#cfe7fc 0,transparent 48%),
+    radial-gradient(ellipse at 96% 19%,#ebd9fa 0,transparent 48%),
+    radial-gradient(ellipse at 86% 92%,#d6f2ef 0,transparent 34%),
+    linear-gradient(155deg,#f0f5fe 0%,#f7eaf4 51%,#edf5fc 100%);
+  background-attachment:fixed;
+}
+button,input,select,textarea{font:inherit}
+a{color:inherit;text-decoration:none}
+button{color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1683e7;outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1120px;margin:auto;padding:0 32px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(24px + env(safe-area-inset-top)) 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.035em;white-space:nowrap}
+.logo{display:grid;grid-template-columns:repeat(2,9px);grid-template-rows:repeat(2,9px);gap:3px;padding:11px;background:linear-gradient(145deg,#66b7ff,#4473e6);border-radius:15px;box-shadow:0 5px 13px #4979c737,inset 0 1px 0 #ffffff77}
+.logo i{background:#fff;border-radius:3px}.logo i:last-child{border-radius:50%;background:#d4eaff}
+.top-actions{display:flex;align-items:center;gap:9px}
+.btn{min-height:44px;padding:10px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.68);font-weight:700;font-size:14px;box-shadow:0 3px 10px #4d61820a}
+.btn:hover{background:#fff;border-color:#9dbae6}
+.btn.primary{background:linear-gradient(135deg,#0875d5,#268be9);color:#fff;border-color:transparent;box-shadow:0 6px 15px #006ecb30}
+.btn.primary:hover{background:#086cc7}.btn[aria-pressed=true]{background:#e1efff;color:#075da9;border-color:#a6c9f3}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:48px 0 30px}
+.hero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.04;letter-spacing:-.062em;margin:0 0 11px;font-weight:800}
+.hero p{margin:0;color:var(--muted);font-size:16px}
+.count{white-space:nowrap;text-align:center;font-size:13px;color:#546c8c;min-width:86px;padding:14px 17px;border:1px solid #fff9;background:#ffffff70;border-radius:21px;box-shadow:var(--shadow)}
+.count b{display:block;font-size:32px;line-height:1.12;color:var(--accent);letter-spacing:-.06em}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.search{flex:1 1 285px;display:flex;align-items:center;gap:12px;height:52px;padding:0 15px;background:#ffffffc7;border:1px solid #fff;border-radius:17px;box-shadow:var(--shadow)}
+.search span{font-weight:700;font-size:25px;color:#5187c3;line-height:1}
+.search input{border:0;outline:none!important;background:transparent;color:var(--text);width:100%;min-width:0;font-size:16px}
+.search input::placeholder{color:#68778d}.search:focus-within{box-shadow:0 0 0 2px #6caeec}
+.filters{display:flex;gap:7px;overflow-x:auto;max-width:100%;scrollbar-width:thin;padding:3px 1px}
+.pill{border:1px solid #c9d6ea;background:rgba(255,255,255,.53);padding:9px 14px;border-radius:99px;white-space:nowrap;font-size:13px;color:#41546e;min-height:42px;font-weight:600}
+.pill[aria-pressed=true]{background:#d4eaff;border-color:#9ec6f2;color:#075caa;font-weight:750}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 12px}
+.section-head h2{margin:0;font-size:19px;font-weight:750;letter-spacing:-.025em}
+.section-head span{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{
+  display:grid;grid-template-columns:64px minmax(0,1fr) 44px;grid-template-rows:auto 1fr auto;
+  column-gap:16px;row-gap:5px;position:relative;min-width:0;padding:20px;
+  border:1px solid rgba(255,255,255,.97);background:var(--card);border-radius:var(--radius);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--shadow);
+  cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+@media(hover:hover){.card:hover{transform:translateY(-3px);border-color:#b4d5f5;box-shadow:0 13px 30px #536c9c25}}
+.card:active{transform:scale(.988)}
+.card-top{display:contents}
+.icon{grid-column:1;grid-row:1/3;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:31px;font-weight:750;line-height:1;box-shadow:inset 0 1px 0 #ffffffa0,0 4px 12px #50609312}
+.image{background:linear-gradient(135deg,#ffe3c8,#f8bdcf);color:#a34d72}
+.convert{background:linear-gradient(135deg,#d8f1ff,#c0cffa);color:#235cae}
+.audio{background:linear-gradient(135deg,#d5f9e5,#a7dfd6);color:#147a69}
+.video{background:linear-gradient(135deg,#eee1ff,#cbcbfa);color:#674bbe}
+.other{background:linear-gradient(135deg,#ffefd3,#ffe0a8);color:#976324}
+.star{grid-column:3;grid-row:1/3;align-self:start;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:1px solid #d7dfec;background:#ffffff9a;font-size:24px;color:#78869d}
+.star[aria-pressed=true]{color:#995b00;border-color:#e9cc85;background:#fff2cf}
+.card h3{grid-column:2;grid-row:1;margin:1px 0 0;font-size:21px;line-height:1.23;font-weight:750;letter-spacing:-.04em;overflow-wrap:anywhere}
+.card p{grid-column:2;grid-row:2;margin:2px 0 9px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+.card-bottom{grid-column:1/-1;grid-row:3;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #d9e1ed;margin-top:9px;padding-top:11px}
+.tag{font-size:12px;font-weight:650;color:#516784;background:#eaf0fa;border-radius:8px;padding:5px 9px;max-width:52%;overflow-wrap:anywhere}
+.open{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border-radius:12px;background:#e2efff;color:#075caa;font-size:14px;font-weight:750}
+.open:hover{background:#d0e7ff}
+.card .open::after{content:"";position:absolute;inset:0;border-radius:var(--radius);z-index:1;cursor:pointer}
+.card .open:focus-visible::after{outline:3px solid #1683e7;outline-offset:3px}
+.card .star,.card .manage-actions .btn{position:relative;z-index:2}
+.manage-actions{grid-column:1/-1;grid-row:4;display:flex;gap:8px;margin-top:8px}
+.manage-actions .btn{flex:1}
+.danger{color:#ad344c;background:#fff1f3;border-color:#f4ced5}
+.add-card{min-height:150px;border:1.5px dashed #9ebde8;background:#ffffff52;border-radius:var(--radius);display:grid;grid-template-columns:54px 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:4px;padding:20px;text-align:left;align-content:center;align-items:center}
+.add-card:hover{border-color:#398ce0;background:#ffffffab}
+.plus{grid-column:1;grid-row:1/3;width:54px;height:54px;display:grid;place-items:center;color:#076ac5;background:#d9ecff;border-radius:17px;font-size:29px}
+.add-card b{grid-column:2;font-size:19px;letter-spacing:-.025em}
+.add-card span:last-child{grid-column:2;color:var(--muted);font-size:13px}
+.empty{grid-column:1/-1;border:1px dashed #aebbd5;border-radius:var(--radius);padding:32px;text-align:center;background:#ffffff55;color:var(--muted)}
+footer{margin-top:32px;padding:20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+footer a{color:#075caa;font-weight:650}
+.note{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+.wrap>.note{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
+dialog{background:linear-gradient(145deg,#f9fcff,#f7f0fc);color:var(--text);border:1px solid #fff;border-radius:27px;width:min(92vw,490px);max-height:90vh;overflow:auto;padding:24px;box-shadow:0 24px 70px #33487040}
+dialog::backdrop{background:#28395355;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog h2{font-size:25px;letter-spacing:-.04em;margin:0 0 5px}
+.dialog-head{display:flex;align-items:start;justify-content:space-between;gap:10px;margin-bottom:18px}
+.close{border:1px solid #d3ddeb;border-radius:14px;background:#fff9;font-size:25px;color:#596a80;min-width:44px;height:44px}
+.field{display:grid;gap:6px;margin-bottom:14px;color:#344760;font-size:14px;font-weight:650}
+.field input,.field textarea{background:#fff;border:1px solid #cbd8e9;border-radius:12px;color:var(--text);padding:11px 12px;width:100%;font-size:16px;font-weight:400}
+.field textarea{resize:vertical;min-height:76px}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.error{color:#ad344c;font-size:14px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:90vw;background:#1a5795;color:#fff;font-weight:650;font-size:14px;padding:13px 18px;border-radius:14px;box-shadow:0 6px 30px #365b9950;z-index:5}
+.toast[hidden]{display:none}
+@media(max-width:700px){
+  .wrap{padding:0 18px}.top{padding:calc(15px + env(safe-area-inset-top)) 0 15px}.brand{font-size:14px;gap:7px}
+  .logo{padding:9px;border-radius:12px}.top-actions{gap:6px}.top-actions .btn{font-size:13px;padding:9px 11px}
+  .hero{padding:30px 0 24px;gap:10px}.hero h1{font-size:clamp(32px,8.6vw,45px);max-width:380px}.hero p{font-size:14px}
+  .count{min-width:66px;padding:10px 12px}.count b{font-size:25px}
+  .controls{gap:10px;margin-bottom:18px}.filters{width:100%}.grid{grid-template-columns:1fr;gap:12px}
+  .card{padding:16px;grid-template-columns:54px minmax(0,1fr) 44px;column-gap:12px;row-gap:4px}
+  .icon{width:54px;height:54px;border-radius:17px;font-size:27px}
+  .card h3{font-size:19px}.card p{font-size:13px;margin:0 0 4px}.card-bottom{margin-top:8px;padding-top:9px}
+  .add-card{min-height:116px;padding:16px}.section-head{margin-top:19px}
+}
+@media(max-width:355px){.wrap{padding:0 12px}.brand{font-size:12px}.top-actions .btn{padding:8px 9px;font-size:12px}.card{padding:13px;column-gap:9px}.card h3{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="./" aria-label="Studio home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span> App Studio</a><div class="top-actions"><button class="btn" id="manage" aria-pressed="false">Manage</button><button class="btn primary" id="add">＋ Add app</button></div></header>
+<main>
+<section class="hero"><div><h1>Ravi's App Studio<span style="color:var(--accent)">.</span></h1><p>All your tools, ready to open.</p></div><div class="count"><b id="total">4</b> Apps</div></section>
+<div class="controls"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search apps…" aria-label="Search apps" autocomplete="off"></label><nav class="filters" id="filters" aria-label="App categories"></nav></div>
+<div class="section-head"><h2 id="heading">All apps</h2><span id="resultCount" aria-live="polite"></span></div>
+<div class="grid" id="grid"></div>
+<noscript>Please enable JavaScript to use the dashboard.</noscript>
+</main>
+<footer><span>Ravi's App Studio</span><a href="https://github.com/ravikrishnaa/slicelab" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><button class="btn" id="export">Download dashboard</button></footer>
+<p class="note" style="padding-bottom:24px">To make new shortcuts available on all devices, upload the downloaded dashboard to GitHub as index.html. Changes and favorites otherwise stay in this browser.</p>
+</div>
+<dialog id="editor" aria-labelledby="dialogTitle"><div class="dialog-head"><div><h2 id="dialogTitle">Add an app</h2><p class="note">Upload the HTML to your repository first, then enter its filename or full URL.</p></div><button class="close" type="button" id="close" aria-label="Close">×</button></div>
+<form id="form"><label class="field">App name<input id="name" required maxlength="70" placeholder="e.g. SOC Interview Prep"></label><label class="field">HTML filename or website URL<input id="url" required maxlength="1500" placeholder="e.g. soc-interview.html"></label><label class="field">Category<input id="category" required maxlength="35" list="categoryOptions" placeholder="e.g. Cybersecurity"><datalist id="categoryOptions"></datalist></label><label class="field">Description (optional)<textarea id="description" maxlength="180" placeholder="What does the app do?"></textarea></label><p class="error" id="error" role="alert"></p><div class="actions"><button type="button" id="cancel" class="btn">Cancel</button><button type="submit" class="btn primary">Save app</button></div></form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script type="application/json" id="app-data">
+{"apps":[{"id":"pixelshift","name":"Pixelshift Offline","category":"Image","description":"Edit and transform your images.","url":"Pixelshift-Offline.html","kind":"image"},{"id":"imageconverter","name":"Image Converter","category":"Image","description":"Convert images between file formats.","url":"imageconverter.html","kind":"convert"},{"id":"slicelab","name":"SliceLab","category":"Audio","description":"Cut, trim and work with audio files.","url":"slicelab.html","kind":"audio"},{"id":"videoclipper","name":"Video Clipper","category":"Video","description":"Trim videos and create shorter clips.","url":"video-clipper.html","kind":"video"}],"favorites":[]}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), BASE="https://ravikrishnaa.github.io/slicelab/", SEED=$("app-data").textContent.trim(), initial=JSON.parse(SEED);
+const cleanSource="<!doctype html>\n"+document.documentElement.outerHTML;
+const glyphs={image:"◈",convert:"⇄",audio:"♫",video:"▶",other:"✦"};
+let storageKey="ravis-app-studio-v1-"+hash(SEED), apps=initial.apps.slice(), favorites=new Set(initial.favorites||[]), active="All", managing=false, editing=null, toastTimer;
+function hash(value){let h=2166136261;for(let i=0;i<value.length;i++){h=Math.imul(h^value.charCodeAt(i),16777619)}return (h>>>0).toString(36)}
+try{const saved=JSON.parse(localStorage.getItem(storageKey));if(saved&&Array.isArray(saved.apps)&&Array.isArray(saved.favorites)){apps=saved.apps;favorites=new Set(saved.favorites)}}catch{}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify({apps,favorites:[...favorites]}));return true}catch{return false}}
+function flash(message){$("toast").textContent=message;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,3200)}
+function announce(message){flash(persist()?message:message+" — storage unavailable; download to keep changes.")}
+function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function safeURL(value){let u=new URL(value,BASE);if(!["https:","http:"].includes(u.protocol)||u.username||u.password)throw Error("Enter an HTML filename or a valid HTTP/HTTPS URL.");return u.href}
+function kinds(category){const c=category.toLowerCase();return c.includes("image")||c.includes("photo")?"image":c.includes("audio")||c.includes("music")?"audio":c.includes("video")?"video":"other"}
+function categories(){return [...new Set(apps.map(a=>a.category))].sort((a,b)=>a.localeCompare(b))}
+function render(){
+  const cats=categories();if(active!=="All"&&active!=="Favorites"&&!cats.includes(active))active="All";
+  $("total").textContent=apps.length;$("filters").replaceChildren();$("categoryOptions").replaceChildren();
+  ["All","Favorites",...cats.filter(c=>!["All","Favorites"].includes(c))].forEach(c=>{let b=node("button","pill",c==="Favorites"?"☆ Favorites":c==="All"?"All apps":c);b.type="button";b.setAttribute("aria-pressed",String(active===c));b.onclick=()=>{active=c;render()};$("filters").append(b)});
+  [...new Set([...cats,"Image","Audio","Video","Cybersecurity","Productivity","Other"])].forEach(c=>{let o=node("option");o.value=c;$("categoryOptions").append(o)});
+  const q=$("search").value.trim().toLowerCase(), visible=apps.filter(a=>(active==="All"|| (active==="Favorites"?favorites.has(a.id):a.category===active))&&[a.name,a.category,a.description,a.url].join(" ").toLowerCase().includes(q));
+  $("heading").textContent=active==="All"?"All apps":active==="Favorites"?"Favorites":active;
+  $("resultCount").textContent=visible.length+" "+(visible.length===1?"app":"apps");
+  $("grid").replaceChildren();
+  for(const a of visible){
+    const card=node("article","card"), top=node("div","card-top"), kind=glyphs[a.kind]?a.kind:kinds(a.category), icon=node("div","icon "+kind,glyphs[kind]);icon.setAttribute("aria-hidden","true");
+    const star=node("button","star",favorites.has(a.id)?"★":"☆");star.type="button";star.setAttribute("aria-label",(favorites.has(a.id)?"Remove from favorites: ":"Favorite: ")+a.name);star.setAttribute("aria-pressed",String(favorites.has(a.id)));star.onclick=()=>{favorites.has(a.id)?favorites.delete(a.id):favorites.add(a.id);announce(favorites.has(a.id)?"Added to favorites":"Removed from favorites");render()};
+    top.append(icon,star);card.append(top,node("h3","",a.name),node("p","",a.description||"Open this application."));
+    const bottom=node("div","card-bottom"), link=node("a","open","Open app ↗");try{link.href=safeURL(a.url)}catch{link.href="#";link.onclick=e=>{e.preventDefault();flash("Invalid app URL. Edit it in Manage.")}}link.setAttribute("aria-label","Open "+a.name);bottom.append(node("span","tag",a.category),link);card.append(bottom);
+    if(managing){const row=node("div","manage-actions"), edit=node("button","btn","Edit"), del=node("button","btn danger","Remove");edit.onclick=()=>openEditor(a);del.onclick=()=>{if(confirm("Remove "+a.name+" from the dashboard? This does not delete its HTML file.")){apps=apps.filter(x=>x.id!==a.id);favorites.delete(a.id);announce("Shortcut removed");render()}};row.append(edit,del);card.append(row)}
+    $("grid").append(card);
+  }
+  if(!visible.length){$("grid").append(node("div","empty",q?"No matching apps. Try a different search.":active==="Favorites"?"Tap a star on any app to save it here.":"No apps in this category yet."))}
+  if(active==="All"&&!q){const add=node("button","add-card");add.type="button";add.append(node("span","plus","+"),node("b","","Add another app"),node("span","","Create a shortcut to a new HTML tool or website."));add.onclick=()=>openEditor();$("grid").append(add)}
+}
+function openEditor(app){editing=app?app.id:null;$("dialogTitle").textContent=app?"Edit app":"Add an app";$("name").value=app?.name||"";$("url").value=app?.url||"";$("category").value=app?.category||"";$("description").value=app?.description||"";$("error").textContent="";if(typeof $("editor").showModal==="function")$("editor").showModal();else $("editor").setAttribute("open","")}
+function closeEditor(){if(typeof $("editor").close==="function")$("editor").close();else $("editor").removeAttribute("open")}
+$("form").addEventListener("submit",e=>{e.preventDefault();let name=$("name").value.trim(),url=$("url").value.trim(),category=$("category").value.trim(),description=$("description").value.trim();try{if(!name||!url||!category)throw Error("Name, URL and category are required.");if(["all","favorites"].includes(category.toLowerCase()))throw Error("Choose a different category name.");safeURL(url);category=categories().find(c=>c.toLowerCase()===category.toLowerCase())||category;let previous=apps.find(a=>a.id===editing);const a={id:editing||("app-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)),name,url,category,description,kind:previous&&previous.category===category?previous.kind:kinds(category)};if(editing)apps=apps.map(x=>x.id===editing?a:x);else apps.push(a);active="All";$("search").value="";closeEditor();announce(editing?"App updated":"App added");render()}catch(err){$("error").textContent=err.message}});
+$("close").onclick=$("cancel").onclick=closeEditor;$("add").onclick=()=>openEditor();$("search").addEventListener("input",render);
+$("manage").onclick=()=>{managing=!managing;$("manage").setAttribute("aria-pressed",String(managing));$("manage").textContent=managing?"Done":"Manage";render()};
+$("export").onclick=()=>{const data=JSON.stringify({apps,favorites:[...favorites]}).replace(/</g,"\\u003c");const source=cleanSource.replace(/(<script type="application\/json" id="app-data">)[\s\S]*?(<\/script>)/,(_,start,end)=>start+"\n"+data+"\n"+end);const u=URL.createObjectURL(new Blob([source],{type:"text/html;charset=utf-8"}));const a=node("a");a.href=u;a.download="index.html";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);flash("Dashboard ready to upload to GitHub")};
+render();
+</script>
+</body>
+</html>
